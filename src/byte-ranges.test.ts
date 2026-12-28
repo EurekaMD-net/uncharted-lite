@@ -46,6 +46,7 @@ describe("Range on static files", () => {
   ])("%s → 206 with those bytes", async (range, start, end) => {
     const res = await get("/app.js", range);
     expect(res.status).toBe(206);
+    expect(res.headers.get("accept-ranges")).toBe("bytes");
     expect(res.headers.get("content-range")).toBe(`bytes ${start}-${end}/1000`);
     expect(res.headers.get("content-length")).toBe(String(end - start + 1));
     expect(res.headers.get("content-type")).toMatch(/javascript/);
@@ -89,6 +90,7 @@ describe("Range on static files", () => {
     const empty = await get("/empty.css", "bytes=0-");
     expect(empty.status).toBe(416);
     expect(empty.headers.get("content-range")).toBe("bytes */0");
+    expect((await get("/empty.css", "bytes=-5")).status).toBe(416);
   });
 
   it("applies to GET only, and not to the API", async () => {
