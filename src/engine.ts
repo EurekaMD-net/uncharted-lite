@@ -153,7 +153,7 @@ const REZAGO_NIVEL: Record<RezagoGrado, number> = {
 };
 
 export function isRezagoGrado(v: string | null | undefined): v is RezagoGrado {
-  return v != null && v in REZAGO_NIVEL;
+  return v != null && Object.hasOwn(REZAGO_NIVEL, v);
 }
 
 function frasePoderNivel(nivel: number): string {

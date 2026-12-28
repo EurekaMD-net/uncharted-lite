@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { evaluar, fraseComp, percentil, type EngineInput } from "./engine.js";
+import {
+  evaluar,
+  fraseComp,
+  isRezagoGrado,
+  percentil,
+  type EngineInput,
+} from "./engine.js";
 import { GIROS } from "./giros.js";
 
 const farmacia = GIROS.farmacia!;
@@ -145,6 +151,14 @@ describe("evaluar", () => {
     );
     expect(roja.luz).toBe("roja");
     expect(roja.palabra).toBe("Mejor no");
+  });
+});
+
+describe("isRezagoGrado", () => {
+  it("accepts the five grades, not names inherited from Object.prototype", () => {
+    expect(isRezagoGrado("Muy bajo")).toBe(true);
+    for (const v of ["constructor", "__proto__", "toString", "", null])
+      expect(isRezagoGrado(v)).toBe(false);
   });
 });
 

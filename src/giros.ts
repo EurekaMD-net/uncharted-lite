@@ -79,6 +79,9 @@ export const GIROS: Record<string, GiroConfig> = {
     pesoPoder: 0.5,
   },
 };
+// `giro` comes straight from the query string: without this, "__proto__" or
+// "constructor" would find an inherited member and pass as a known giro.
+Object.setPrototypeOf(GIROS, null);
 
 /** Public projection for the UI — no SCIAN, no engine tuning. */
 export function girosPublic() {

@@ -16,6 +16,7 @@ import type { OpportunityColoniaRow, Upstream } from "./upstream.js";
 import { UpstreamError } from "./upstream.js";
 import { clientIp, LIMITS, RateLimiter } from "./rate-limit.js";
 import { Geocoder, GeocoderBusyError } from "./geocoder.js";
+import { byteRanges } from "./byte-ranges.js";
 
 /** Colonias with fewer establishments than this are statistical noise. */
 const MIN_ACTIVIDAD = 25;
@@ -728,6 +729,7 @@ export function makeApp({
 
   // SPA: everything that isn't /api/* serves the built web app; unknown
   // paths fall back to index.html (hash routing lives client-side).
+  app.use("*", byteRanges);
   app.use("*", serveStatic({ root: config.webDist }));
   app.get("*", serveStatic({ root: config.webDist, path: "index.html" }));
 

@@ -622,6 +622,30 @@ describe("GET /api/verdict-direccion", () => {
   });
 });
 
+describe("giro names that exist on Object.prototype", () => {
+  it.each([
+    "__proto__",
+    "constructor",
+    "prototype",
+    "toString",
+    "hasOwnProperty",
+    "0",
+  ])("%s is an unknown giro on every route, with no outside call", async (g) => {
+    const { app, upstream, geocoder } = makeTestApp();
+    for (const path of [
+      `/api/verdict?giro=${g}&municipio=14039&colonia=AMERICANA`,
+      `/api/explore?giro=${g}&municipio=14039`,
+      `/api/verdict-direccion?giro=${g}&direccion=Calle%201234`,
+    ]) {
+      const res = await app.request(path);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ ok: false, error: "giro inválido" });
+    }
+    expect(upstream.municipios).not.toHaveBeenCalled();
+    expect(geocoder.search).not.toHaveBeenCalled();
+  });
+});
+
 describe("small-town relief floor", () => {
   it("keeps sub-25 colonias when a rural muni has nothing above the floor", async () => {
     const upstream = makeUpstreamMock();
